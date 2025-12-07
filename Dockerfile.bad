@@ -1,0 +1,13 @@
+FROM node:22
+WORKDIR /app
+
+COPY ./sample-app/package.json ./sample-app/package-lock.json ./
+RUN npm ci
+
+# ソースコードをコピー
+COPY ./sample-app/ .
+
+RUN npm run build
+
+# nginx で配信しないで node イメージのまま（無駄に重い）
+CMD ["npm", "run", "preview"]
